@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Search, Upload, Sparkles, Pencil, Trash2, X } from 'lucide-react';
 import { api, formatRp } from '../api.js';
+import { config } from '../config.js';
 
 export default function BillsView({ users, activeUserId, autoOpenModal, onModalHandled }) {
   const [bills, setBills] = useState([]);
@@ -58,7 +59,7 @@ export default function BillsView({ users, activeUserId, autoOpenModal, onModalH
   };
 
   const handleScanOcr = async () => {
-    setOcrStatus('Scanning receipt via HTTP POST /api/bills/ocr...');
+    setOcrStatus(`Scanning receipt via HTTP POST ${config.apiBaseUrl}/bills/ocr...`);
     try {
       const res = await api.scanReceiptOcr(receiptFile);
       setTitle(res.merchant);

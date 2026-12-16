@@ -8,6 +8,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { api } from './api.js';
+import { config } from './config.js';
 import DashboardView from './components/DashboardView.jsx';
 import BillsView from './components/BillsView.jsx';
 import DebtsView from './components/DebtsView.jsx';
@@ -55,7 +56,8 @@ export default function App() {
             <div className="brand-icon">
               <Wallet size={20} />
             </div>
-            <span>SplitSave</span>
+            <span>{config.appName}</span>
+            {config.isDevelopment && <span className="env-badge">DEV</span>}
           </div>
 
           <nav className="nav-tabs" aria-label="Primary Navigation">

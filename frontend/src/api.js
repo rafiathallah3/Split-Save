@@ -1,4 +1,6 @@
-const API_BASE = '/api';
+import { config } from './config.js';
+
+const API_BASE = config.apiBaseUrl;
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
@@ -57,5 +59,5 @@ export const api = {
 };
 
 export function formatRp(amount) {
-  return `Rp ${Number(amount || 0).toLocaleString('id-ID')}`;
+  return `${config.currencySymbol} ${Number(amount || 0).toLocaleString(config.currencyLocale)}`;
 }

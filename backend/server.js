@@ -1,20 +1,35 @@
 import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
+import { config } from './config.js';
 import { db, initDb, recalculateDebtsForBill } from './db.js';
 
 initDb();
 
 const app = express();
-const PORT = process.env.PORT || 4000;
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: config.uploadMaxSizeBytes },
+});
 
-app.use(cors());
+app.use(cors({ origin: config.corsOrigin }));
 app.use(express.json());
+
+if (config.logLevel === 'debug') {
+  app.use((req, _res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+    next();
+  });
+}
 
 // Health check
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'splitsave-backend', protocol: 'HTTP/1.1' });
+  res.json({
+    status: 'ok',
+    service: config.appName,
+    environment: config.nodeEnv,
+    protocol: 'HTTP/1.1',
+  });
 });
 
 // ==================== DASHBOARD ====================
@@ -389,6 +404,8 @@ app.delete('/api/deposits/:id', (req, res) => {
   res.json({ deleted: true, id: Number(req.params.id) });
 });
 
-app.listen(PORT, () => {
-  console.log(`SplitSave HTTP Backend running on http://localhost:${PORT}`);
+app.listen(config.port, config.host, () => {
+  console.log(
+    `${config.appName} [${config.nodeEnv}] listening on http://${config.host}:${config.port} (db: ${config.databasePath})`
+  );
 });

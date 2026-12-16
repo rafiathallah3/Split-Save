@@ -1,11 +1,13 @@
 import { DatabaseSync } from 'node:sqlite';
+import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { config } from './config.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dbPath = path.join(__dirname, 'splitsave.db');
+if (config.databasePath !== ':memory:') {
+  fs.mkdirSync(path.dirname(config.databasePath), { recursive: true });
+}
 
-export const db = new DatabaseSync(dbPath);
+export const db = new DatabaseSync(config.databasePath);
 db.exec('PRAGMA foreign_keys = ON;');
 
 export function initDb() {
@@ -63,7 +65,7 @@ export function initDb() {
   `);
 
   const userCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
-  if (userCount === 0) {
+  if (config.seedDemoData && userCount === 0) {
     seedData();
   }
 }
