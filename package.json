@@ -1,0 +1,25 @@
+{
+  "name": "splitsave-monorepo",
+  "version": "1.1.0",
+  "private": true,
+  "description": "SplitSave Smart Bill Splitting & Savings Tracker (Twelve-Factor App Edition)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rafiathallah3/Split-Save.git"
+  },
+  "engines": {
+    "node": ">=22.5.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "start:backend": "npm run start --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "verify:config": "npm run verify:config --workspace=backend"
+  }
+}
